@@ -100,6 +100,7 @@
 .fc-live i{width:7px;height:7px;border-radius:50%;background:#0f9d6b;box-shadow:0 0 0 0 rgba(15,157,107,.6);animation:fcPulse 1.6s infinite}
 .fc-sk{display:inline-block;width:92px;height:52px;border-radius:12px;background:linear-gradient(90deg,#eef1f8 25%,#f8f9fc 50%,#eef1f8 75%);background-size:200% 100%;animation:fcSh 1.1s infinite linear;flex-shrink:0}
 #fc-social{animation:fcIn .5s ease both}
+.fc-more{margin:.8rem 0;border:1.5px dashed #d6c79a;border-radius:14px;padding:.6rem .8rem}.fc-more summary{cursor:pointer;font-weight:700;color:#0f2457}.fc-more[open] summary{margin-bottom:.4rem}
 .fc-submit{transition:transform .15s,box-shadow .15s}.fc-submit:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(15,157,107,.25)}
 @keyframes fcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes fcPop{0%{transform:scale(.94)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
@@ -136,15 +137,17 @@
 <div><label for="fc-name">Full name</label><input id="fc-name" name="name" required maxlength="60" autocomplete="name"></div>
 <div><label for="fc-phone">WhatsApp number</label><input id="fc-phone" name="phone" required inputmode="numeric" maxlength="13" placeholder="10-digit mobile" autocomplete="tel"></div>
 <div><label for="fc-email">Email <small>(Google Meet invite comes here)</small></label><input id="fc-email" name="email" type="email" maxlength="80" autocomplete="email"></div>
+</div>
+<details class="fc-more"><summary>+ Add details <small>(optional – helps us prepare)</small></summary><div class="fc-row">
 <div><label for="fc-city">City / district</label><input id="fc-city" name="city" maxlength="40"></div>
 <div><label for="fc-status">Where are you now?</label><select id="fc-status" name="status">
-<option>Class 12 – MHT-CET 2027</option><option>Dropper – MHT-CET 2027</option><option>Class 11</option><option>Already in college / other</option></select></div>
+<option value="-">Not shared</option><option>Class 12 – MHT-CET 2027</option><option>Dropper – MHT-CET 2027</option><option>Class 11</option><option>Already in college / other</option></select></div>
 <div><label for="fc-cat">Category</label><select id="fc-cat" name="category">
-<option>Open</option><option>OBC</option><option>SEBC</option><option>EWS</option><option>SC</option><option>ST</option><option>VJ/NT</option><option>SBC</option><option>Not sure</option></select></div>
+<option value="-">Not shared</option><option>Open</option><option>OBC</option><option>SEBC</option><option>EWS</option><option>SC</option><option>ST</option><option>VJ/NT</option><option>SBC</option><option>Not sure</option></select></div>
 <div><label for="fc-pct">Percentile <small>(mock / expected, optional)</small></label><input id="fc-pct" name="percentile" inputmode="decimal" maxlength="6"></div>
-</div>
-<label for="fc-doubt">What do you need guidance on?</label>
-<textarea id="fc-doubt" name="doubt" rows="3" required maxlength="400" placeholder="e.g. I expect around 96 percentile, OBC, Pune. Which colleges and branches should I aim for?"></textarea>
+</div></details>
+<label for="fc-doubt">Your question <small>(one line is enough)</small></label>
+<textarea id="fc-doubt" name="doubt" rows="2" required maxlength="400" placeholder="e.g. I expect around 96 percentile, OBC, Pune. Which colleges and branches should I aim for?"></textarea>
 
 <div id="fc-live" hidden>
 <p id="fc-social" class="fc-note" hidden style="font-weight:700;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:.5rem .7rem"></p>
@@ -161,6 +164,7 @@
 <button class="fc-submit" type="submit"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3z"/></svg> <span id="fc-btn-t">Book my free 10-min Google Meet</span></button>
 <div id="fc-msg" class="fc-msg" role="status" aria-live="polite"></div>
 <p class="fc-note" style="text-align:center"><a id="fc-cal" hidden target="_blank" rel="noopener">Or pick a time directly on Google Calendar →</a></p>
+<p class="fc-note" style="text-align:center;margin-top:.8rem">Don't like forms? <a href="https://wa.me/918149205305?text=Hi%20Yash%20sir%2C%20I%20want%20the%20FREE%2010-min%20guidance%20call." target="_blank" rel="noopener" style="font-weight:800;color:#0f9d6b">Message us on WhatsApp directly →</a></p>
 </form>
 
 <h2 id="proof">Why students trust Yash Aradhye's team</h2>
