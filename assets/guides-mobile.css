@@ -1,0 +1,21 @@
+/* /guides/ pages only: calmer, more professional type on phones (Yash, 12 Dec 2026). Desktop unchanged. */
+@media (max-width:600px){
+  .hero h1{font-size:1.45rem;line-height:1.22;letter-spacing:-.02em;margin:.55rem 0 .55rem}
+  .hero .tag{font-size:.66rem}
+  section.hero p.worry{font-size:.88rem;line-height:1.45;padding:.55rem .8rem}
+  .hero .lead{font-size:.9rem;line-height:1.55}
+  .byline{font-size:.74rem}
+  .article{font-size:15px}
+  .article p{font-size:15px;line-height:1.62;margin-bottom:.85rem}
+  .article li{font-size:15px;line-height:1.55}
+  .article h2{font-size:1.18rem;line-height:1.3;margin-top:1.6rem}
+  .article h3{font-size:1.02rem;line-height:1.35}
+  .article td,.article th{font-size:13px;line-height:1.4}
+  .article .box p,.article .box li{font-size:14.5px}
+  .article .small,.article p.small{font-size:12.5px}
+  .faq summary{font-size:15px;line-height:1.45}
+  .faq .a p{font-size:14.5px}
+  .fc-who b{font-size:.98rem}.fc-who span{font-size:.75rem}.fc-who img{width:64px;height:64px}
+  .fc-big,.fc-submit{font-size:.98rem}
+  .fc-form label{font-size:.84rem}
+}
