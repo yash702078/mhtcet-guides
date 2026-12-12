@@ -3,7 +3,7 @@
  * Adds: (1) a contextual card after the first data table, (2) a card before the FAQs / at the end of the article,
  *       (3) on desktop, a small floating "Free 10-min guidance" button bottom-left after some scrolling.
  * Skips: the booking page itself, and inline cards on pages without an <article>/<main> (e.g. homepage gets only the floating button).
- * Tracking: dataLayer event 'consult_cta_click' {cta_position}; link carries ?from=<page> so the Bookings sheet shows the source. */
+ * Tracking: dataLayer event 'consult_cta_click' {cta_position}; ?from=<page>&cta= is added to the link only on click (clean href for Google). */
 (function (w, d) {
   if (w.__yaCC) return; w.__yaCC = true;
   var URL = '/guides/free-10-minute-mht-cet-consultation.html';
@@ -44,13 +44,17 @@
     '@keyframes yaccP{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}' +
     '@media(prefers-reduced-motion:reduce){.ya-cc,.ya-cc .lv i,.ya-ccf i{animation:none}.ya-ccf{transition:none}}';
 
-  function href(pos) { return URL + '?from=' + encodeURIComponent(path) + '&cta=' + pos + '#book'; }
+  // Crawlable href stays clean (Google saw ~190 ?from=&cta= variants as 'Alternate page with proper canonical tag', 13 Dec 2026);
+  // the source is added only at click time, so the Bookings sheet still gets ?from=&cta=.
+  function href() { return URL + '#book'; }
+  function tracked(pos) { return URL + '?from=' + encodeURIComponent(path) + '&cta=' + pos + '#book'; }
+  function go(a, pos) { a.href = tracked(pos); track(pos); }
   function track(pos) { try { (w.dataLayer = w.dataLayer || []).push({ event: 'consult_cta_click', cta_position: pos, page_path: path }); } catch (e) {} }
   function card(pos) {
     var c = d.createElement('aside'); c.className = 'ya-cc'; c.setAttribute('aria-label', T.f);
     c.innerHTML = '<div class="t"><div class="lv"><i></i>' + (mr ? 'मोफत · 10 मिनिटे · Google Meet' : 'Free · 10 min · Google Meet') + '</div><b></b><span></span></div><a></a>';
     c.querySelector('b').textContent = T.h; c.querySelector('span').textContent = T.s;
-    var a = c.querySelector('a'); a.href = href(pos); a.textContent = '📅 ' + T.b; a.onclick = function () { track(pos); };
+    var a = c.querySelector('a'); a.href = href(); a.textContent = '📅 ' + T.b; a.onclick = function () { go(a, pos); };
     return c;
   }
   function run() {
@@ -69,8 +73,8 @@
       else if (!tb) art.appendChild(card('article_end'));
     }
     // 3) desktop floating button
-    var f = d.createElement('a'); f.className = 'ya-ccf'; f.href = href('floating'); f.innerHTML = '<i></i>';
-    f.appendChild(d.createTextNode(T.f)); f.onclick = function () { track('floating'); };
+    var f = d.createElement('a'); f.className = 'ya-ccf'; f.href = href(); f.innerHTML = '<i></i>';
+    f.appendChild(d.createTextNode(T.f)); f.onclick = function () { go(f, 'floating'); };
     d.body.appendChild(f);
     var shown = false;
     w.addEventListener('scroll', function () {
