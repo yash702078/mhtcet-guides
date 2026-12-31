@@ -164,11 +164,13 @@
 <label>What do you need help with? <small>(tap one or more)</small></label>
 <div class="fc-tps"><label class="fc-tp"><input type="checkbox" name="topic" value="College list for my percentile"><span>College list for my percentile</span></label><label class="fc-tp"><input type="checkbox" name="topic" value="MHT-CET 2027 exam plan"><span>MHT-CET 2027 exam plan</span></label><label class="fc-tp"><input type="checkbox" name="topic" value="Category, TFWS or documents"><span>Category, TFWS or documents</span></label><label class="fc-tp"><input type="checkbox" name="topic" value="CAP rounds and option form"><span>CAP rounds and option form</span></label><label class="fc-tp"><input type="checkbox" name="topic" value="Branch or college choice"><span>Branch or college choice</span></label></div>
 <label for="fc-doubt" class="fc-sr">Your question</label><textarea id="fc-doubt" name="doubt" rows="2" maxlength="400" placeholder="Anything else? (optional) e.g. 96 percentile, OBC, Pune: which colleges?"></textarea>
-<details class="fc-more"><summary>Add percentile, category, city <small>(optional)</small></summary><div class="fc-row">
+<details class="fc-more"><summary>Add percentile, category, city, Home University <small>(optional)</small></summary><div class="fc-row">
 <div><label for="fc-pct">Percentile <small>(mock / expected)</small></label><input id="fc-pct" name="percentile" inputmode="decimal" maxlength="6"></div>
 <div><label for="fc-cat">Category</label><select id="fc-cat" name="category">
 <option value="-">Not shared</option><option>Open</option><option>OBC</option><option>SEBC</option><option>EWS</option><option>SC</option><option>ST</option><option>VJ / NT</option><option>Not sure</option></select></div>
 <div><label for="fc-city">City / district</label><input id="fc-city" name="city" maxlength="40"></div>
+<div><label for="fc-hu">Home University <small>(where you passed 12th)</small></label><select id="fc-hu" name="hu"><option value="-">Not shared</option><option>Pune University (SPPU)</option><option>Mumbai University</option><option>Shivaji University (Kolhapur)</option><option>Dr. BAMU (Chh. Sambhajinagar)</option><option>SRTM University (Nanded)</option><option>RTM Nagpur University</option><option>SGB Amravati University</option><option>KBC NMU (Jalgaon)</option><option>PAH Solapur University</option><option>Gondwana University</option><option>Outside Maharashtra</option><option>Not sure</option></select></div>
+<div><label for="fc-prefs">Preferred cities / colleges</label><input id="fc-prefs" name="prefs" maxlength="160" placeholder="e.g. Pune, Mumbai · COEP, PICT"></div>
 </div></details>
 
 <div class="fc-step s2"><span>2</span> Pick your time</div>
@@ -237,7 +239,7 @@ f.addEventListener('submit',function(e){e.preventDefault();msg.className='fc-msg
    else{msg.className='fc-msg err';msg.textContent=j.error||'Something went wrong. Please try again.';if(j.slots){slots=j.slots;drawDays()}}
   }).catch(function(){btn.disabled=false;msg.className='fc-msg err';msg.textContent='Network problem. Please try again or use WhatsApp below.'});return}
  var when=d.pdate?(nice(d.pdate).w+' '+nice(d.pdate).d):'any day';
- var t=encodeURIComponent('Hi Yash sir, I want the FREE 10-min expert guidance call on Google Meet.')+'%0A'+['Name: '+d.name+' ('+d.who+')','WhatsApp: '+d.phone,'Email: '+(d.email||'-'),'Status: '+d.status,'Percentile: '+(d.percentile||'-'),'Category: '+d.category,'City: '+(d.city||'-'),'Preferred: '+when+', '+d.ptime,'Guidance needed: '+d.doubt].map(encodeURIComponent).join('%0A');
+ var t=encodeURIComponent('Hi Yash sir, I want the FREE 10-min expert guidance call on Google Meet.')+'%0A'+['Name: '+d.name+' ('+d.who+')','WhatsApp: '+d.phone,'Email: '+(d.email||'-'),'Status: '+d.status,'Percentile: '+(d.percentile||'-'),'Category: '+d.category,'City: '+(d.city||'-'),'Home University: '+(d.hu||'-'),'Preferred colleges: '+(d.prefs||'-'),'Preferred: '+when+', '+d.ptime,'Guidance needed: '+d.doubt].map(encodeURIComponent).join('%0A');
  try{(window.dataLayer=window.dataLayer||[]).push({event:'consult_request_whatsapp'})}catch(x){}
  window.open('https://wa.me/'+C.wa+'?text='+t,'_blank');msg.textContent='WhatsApp is opening with your details. Press Send, and our team will reply with your Google Meet time.'});
 })();
